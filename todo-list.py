@@ -2,8 +2,8 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import requests
 
-# --- KONFIGURASJON ---
-BASE_URL = "http://127.0.0.1:8000"
+
+BASE_URL = "http://192.168.20.89:8000"
 
 class AdvancedNoteApp:
     def __init__(self, root):
@@ -18,7 +18,7 @@ class AdvancedNoteApp:
         self.refresh_data()
 
     def setup_ui(self):
-        # --- Venstre side: Inntasting ---
+      
         left_frame = ttk.Frame(self.root, padding="20")
         left_frame.pack(side=tk.LEFT, fill=tk.Y)
 
@@ -37,7 +37,8 @@ class AdvancedNoteApp:
         ttk.Label(left_frame, text="Tips:\n1. Skriv [x] for å fullføre.\n2. Dobbelklikk rad for å åpne.", 
                   font=("Arial", 8), foreground="gray", justify=tk.LEFT).pack(pady=5)
 
-        # --- Høyre side: Full oversikt ---
+       
+
         right_frame = ttk.Frame(self.root, padding="20")
         right_frame.pack(side=tk.RIGHT, fill=tk.BOTH, expand=True)
 
@@ -54,7 +55,7 @@ class AdvancedNoteApp:
 
         self.tree.pack(fill=tk.BOTH, expand=True)
 
-        # BINDING: Dobbeltklikk for å åpne
+       
         self.tree.bind("<Double-1>", self.open_note)
 
         ttk.Button(right_frame, text="Oppdater liste", command=self.refresh_data).pack(pady=15)
@@ -68,10 +69,10 @@ class AdvancedNoteApp:
         for line in lines:
             clean_line = line.strip()
             if clean_line:
-                # Sjekker om linjen starter med [x] eller [X]
+               
                 is_done = clean_line.lower().startswith("[x]")
                 
-                # Vasker teksten for merker så vi lagrer kun selve oppgaven
+               
                 task_text = clean_line.replace("[ ] ", "").replace("[x] ", "").replace("[X] ", "")
                 
                 tasks.append({"text": task_text, "done": is_done})

@@ -24,15 +24,16 @@ class Task(BaseModel):
 
 class Notat(BaseModel):
     title: str
-    tasks: list[Task]  
+    tasks: str
+    # tasks: list[Task]  
 
-import json # Husk denne helt øverst!
+import json 
 
 @app.post("/notat")
 def nytt_notat(data: Notat):
     with get_connection() as conn:
         cur = conn.cursor()
-        # Vi lagrer data.tasks som en JSON-tekst
+        
         tasks_json = json.dumps([task.dict() for task in data.tasks])
         cur.execute("INSERT INTO notes (title, text) VALUES (?,?)", (data.title, tasks_json))
         conn.commit()
@@ -50,7 +51,7 @@ def hent_notater():
             notater.append({
                 "id": r[0],
                 "title": r[1],
-                "tasks": json.loads(r[2]) # Gjør tekst om til liste
+                "tasks": json.loads(r[2]) 
             })
         return notater
     
